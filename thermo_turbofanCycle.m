@@ -225,6 +225,7 @@ function results = thermo_turbofanCycle(x, params)
     results.po45           = po45;
     results.To5            = To5;
     results.po5            = po5;
+    results.po5_pcrit      = po5_pcrit;
     results.V9             = V9;
     results.V19            = V19;
     results.D9             = D9;

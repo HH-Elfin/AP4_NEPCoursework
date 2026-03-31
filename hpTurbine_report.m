@@ -28,8 +28,6 @@ N = 11000;
 r_m = 0.4;
 Ma_x = 0.37;
 Lambda_m = 0.5;
-% TODO choose values from sweep
-% TODO mention Lambda_m not being fixed at 0.5
 
 %% Design function
 results = hpTurbine_design(N, r_m, Ma_x, Lambda_m, cycle_data, 1);
