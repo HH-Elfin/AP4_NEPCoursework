@@ -419,3 +419,17 @@ fprintf('Per engine cruise thrust = %.1f kN\n', dp_startOfCruiseThrustTotal / 2e
 % Specific fuel consumption
 dp_sfc = (constraint_cruise_cruiseSpeed_ms * cruise_liftDragRatio) / (g * cruiseRange_m) * log(totalMassStartOfCruise_kg / totalMassEndOfCruise_kg);
 fprintf('Thrust specific fuel consumption sfc = %.4e kg/Ns\n', dp_sfc);
+
+% --- Template: Section 1 missing outputs ---
+
+% Thrust lapse at cruise (theta0 * delta0 form — taken from cruise constraint)
+fprintf('Thrust lapse alpha:               %.4f\n', constraint_cruise_thrustLapse);
+
+% Weight fractions
+fprintf('Weight fraction (start cruise):   %.4f\n', totalMassStartOfCruise_kg / maxGTOW_kg);
+fprintf('Weight fraction (end cruise):     %.4f\n', totalMassEndOfCruise_kg / maxGTOW_kg);
+
+% Aerodynamic coefficients at cruise
+fprintf('Lift coefficient CL:              %.4f\n', cruise_liftCoefficient);
+fprintf('Drag coefficient CD:              %.6f\n', cruise_dragCoefficient);
+fprintf('Lift-to-drag ratio L/D:           %.4f\n', cruise_liftDragRatio);

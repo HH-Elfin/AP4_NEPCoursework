@@ -230,3 +230,33 @@ fprintf('\n--- Exit Velocities ---\n');
 fprintf('V9:                      %.4f m/s\n', results_opt.V9);
 fprintf('V19:                     %.4f m/s\n', results_opt.V19);
 fprintf('Velocity Ratio V19/V9:   %.4f\n',     results_opt.velocityRatio);
+
+% --- Template: Section 2 missing outputs ---
+
+fprintf('\n--- Ambient / Freestream Conditions ---\n');
+fprintf('Ambient static pressure Pa:      %.4f kPa\n',  results_opt.pa / 1e3);
+fprintf('Ambient static temperature Ta:   %.4f K\n',   results_opt.Ta);
+fprintf('Flight velocity V0:              %.4f m/s\n', results_opt.V0);
+fprintf('Inlet total temperature Toa:     %.4f K\n',   results_opt.To0);
+fprintf('Inlet total pressure Poa:        %.4f kPa\n', results_opt.po0 / 1e3);
+
+fprintf('\n--- Mass Flows (template fields) ---\n');
+fprintf('Total inlet mass flow:           %.4f kg/s\n', results_opt.mdot_total);
+fprintf('Bypass mass flow:                %.4f kg/s\n', results_opt.mdot_bypass);
+
+fprintf('\n--- Bypass Stream (missing fields) ---\n');
+fprintf('Fan exit pressure po13:          %.4f kPa\n', results_opt.po13 / 1e3);
+fprintf('Fan exit temperature To13:       %.4f K\n',   results_opt.To13);
+fprintf('Bypass nozzle exit total press.: %.4f kPa\n', results_opt.po19 / 1e3);
+
+fprintf('\n--- Core Stream (missing fields) ---\n');
+fprintf('IP compressor inlet press. Po23: %.4f kPa\n', results_opt.po21 / 1e3);
+fprintf('IP compressor inlet temp.  To23: %.4f K\n',   results_opt.To21);
+
+fprintf('\n--- IP/LP Turbine Exit (Po47/To47 = Po45/To45, no IP turbine) ---\n');
+fprintf('Po47 (= Po45):                   %.4f kPa\n', results_opt.po47 / 1e3);
+fprintf('To47 (= To45):                   %.4f K\n',   results_opt.To47);
+
+fprintf('\n--- Nozzle Exit Geometry ---\n');
+fprintf('Total nozzle exit area Aexit:    %.4f m2\n',  results_opt.A_exit);
+fprintf('Nozzle exit diameter dexit:      %.4f m\n',   results_opt.D_exit);

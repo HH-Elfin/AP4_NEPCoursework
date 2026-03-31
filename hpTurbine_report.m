@@ -114,3 +114,48 @@ fprintf('phi in [0.4, 1.6]:        %s  (phi = %.4f)\n', ...
 % Simple 2D plot showing the meridional view of the HP turbine:
 % hub and tip radii at inlet and exit, with r_m marked.
 % Helps visualise the annulus flare and blade heights.
+
+
+%% Additional printing for report
+
+% --- Template: Section 3 structured output ---
+
+fprintf('\n=== SUBMISSION TEMPLATE OUTPUT (Section 3) ===\n');
+
+% Top-level annulus quantities (stage 1 inlet, last stage exit)
+st1   = results.stages(1);
+st_n  = results.stages(results.n_stages);
+
+fprintf('Hub-tip radius ratio at HP turbine inlet:  %.4f\n', st1.rh_rt_in);
+fprintf('Hub radius at HP turbine inlet (m):        %.4f\n', st1.r_hub_in);
+fprintf('Tip radius at HP turbine inlet (m):        %.4f\n', st1.r_tip_in);
+fprintf('Hub radius at HP turbine exit  (m):        %.4f\n', st_n.r_hub_out);
+fprintf('Tip radius at HP turbine exit  (m):        %.4f\n', st_n.r_tip_out);
+fprintf('Blade height at HP turbine inlet (m):      %.4f\n', st1.h_in);
+fprintf('Blade height at HP turbine exit  (m):      %.4f\n', st_n.h_out);
+fprintf('Mid (mean) height radius (m):              %.4f\n', r_m);
+fprintf('Stage loading psi:                         %.4f\n', results.psi);
+fprintf('Flow coefficient phi:                      %.4f\n', results.phi);
+fprintf('Mid-height axial velocity Ca (m/s):        %.4f\n', results.Ca);
+fprintf('Shaft speed (rpm):                         %d\n',   N);
+
+% Per-stage radial tables
+lbl = {'Hub', 'Mid', 'Tip'};
+for s = 1:results.n_stages
+    st = results.stages(s);
+    fprintf('\n--- Stage %d: Radial Summary ---\n', s);
+    fprintf('%-40s  %10s  %10s  %10s\n', 'Quantity', 'Hub', 'Mid', 'Tip');
+    fprintf('%-40s  %10.4f  %10.4f  %10.4f\n', 'Reaction Lambda',         st.Lambda_r(1),   st.Lambda_r(2),   st.Lambda_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Blade speed U_in (m/s)',  st.U_r(1),        st.U_r(2),        st.U_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Blade speed U_out (m/s)', st.U_r(1),        st.U_r(2),        st.U_r(3));  % constant r_m → same
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'NGV inlet angle alpha1 (deg)',   st.alpha1_r(1),   st.alpha1_r(2),   st.alpha1_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'NGV exit angle alpha2 (deg)',    st.alpha2_r(1),   st.alpha2_r(2),   st.alpha2_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Rotor inlet rel. angle beta2 (deg)', st.beta2_r(1), st.beta2_r(2), st.beta2_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Rotor exit rel. angle beta3 (deg)',  st.beta3_r(1), st.beta3_r(2), st.beta3_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Rotor exit abs. angle alpha3 (deg)', st.alpha3_r(1), st.alpha3_r(2), st.alpha3_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'NGV inlet velocity C1 (m/s)',    st.C1_r(1),   st.C1_r(2),   st.C1_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'NGV exit velocity C2 (m/s)',     st.C2_r(1),   st.C2_r(2),   st.C2_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Rotor inlet rel. vel. V2r (m/s)',st.V2r_r(1),  st.V2r_r(2),  st.V2r_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Rotor exit rel. vel. V3r (m/s)', st.V3r_r(1),  st.V3r_r(2),  st.V3r_r(3));
+    fprintf('%-40s  %10.2f  %10.2f  %10.2f\n', 'Rotor exit abs. vel. C3 (m/s)',  st.C3_r(1),   st.C3_r(2),   st.C3_r(3));
+end

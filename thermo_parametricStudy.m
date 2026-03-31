@@ -8,6 +8,7 @@ plots = {
     'SFC vs OPR (pi_cHP)', @(s,e) plot_SFC_OPR_pi_cHP(s, e, x_opt, designParameters, results_opt);
     'SFC vs OPR (pi_cHP, B)' @(s,e) plot_SFC_OPR_multipleB(s, e, x_opt, designParameters, results_opt);
     'SFC vs TET', @(s,e) plot_SFC_TET(s, e, x_opt, designParameters, results_opt);
+    'SFC vs BPR', @(s,e) plot_SFC_B(s, e, x_opt, designParameters, results_opt);
 };
 
 for i = 1:size(plots, 1)
@@ -55,6 +56,7 @@ function plot_SFC_OPR_pi_cHP(~, ~, x_opt, designParameters, results_opt)
     legend('Location', 'best');
     grid on;
     hold off;
+    set(gcf,'position',[470 240 1000*0.8 600*0.8]);
 
 end
 
@@ -90,6 +92,7 @@ function plot_SFC_TET(~, ~, x_opt, designParameters, results_opt)
     legend('Location', 'best');
     grid on;
     hold off;
+    set(gcf,'position',[470 240 1000*0.8 600*0.8]);
 
 end
 
@@ -144,5 +147,44 @@ function plot_SFC_OPR_multipleB(~, ~, x_opt, designParameters, results_opt)
     legend('Location', 'northeast');
     grid on;
     hold off;
+    set(gcf,'position',[470 240 1000*0.8 600*0.8]);
+
+end
+
+function plot_SFC_B(~, ~, x_opt, designParameters, results_opt)
+
+    N = 80;
+    B_range = linspace(1, 20, N);
+    SFC_out = nan(1, N);
+
+    parfor i = 1:N
+        x_sweep = [x_opt(1), x_opt(2), x_opt(3), ...
+                    x_opt(4), x_opt(5), B_range(i)];
+        try
+            res = thermo_turbofanCycle(x_sweep, designParameters);
+            if isfinite(res.SFC) && res.SFC > 0
+                SFC_out(i) = res.SFC * 1e3;
+            end
+        catch
+        end
+    end
+
+    figure('Name', 'SFC vs BPR');
+    fontname(gca, "Times New Roman")
+    hold on;
+
+    plot(B_range, SFC_out, 'k-', ...
+        'DisplayName', 'SFC');
+    scatter(x_opt(6), results_opt.SFC * 1e3, 200, 'kx', 'LineWidth', 1.2, ...
+        'DisplayName', sprintf('Optimum (B = %.2f)', x_opt(6)));
+    xline(11, 'k--', 'LineWidth', 1.2, 'DisplayName', 'BPR constraint (11)');
+
+    xlabel('Bypass Ratio, B');
+    ylabel('SFC (kg/kNs)');
+    legend('Location', 'best');
+    xlim([5, 12]);
+    grid on;
+    hold off;
+    set(gcf,'position',[470 240 1000*0.8 600*0.8]);
 
 end
